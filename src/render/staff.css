@@ -1,0 +1,76 @@
+.staff {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+/* VexFlow draws in black; recolour everything for the dark theme. */
+.staff svg * {
+  fill: #d9ddff;
+  stroke: #d9ddff;
+}
+.staff svg path[fill='none'] { fill: none; }
+
+.staff-header {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  background: linear-gradient(90deg, rgba(12, 14, 34, 1) 80%, rgba(12, 14, 34, 0));
+}
+
+.staff-view {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 80px), transparent 100%);
+}
+
+.staff-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.play-line {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  width: 54px;
+  margin-left: -27px;
+  border-radius: 27px;
+  background: linear-gradient(180deg, transparent, rgba(124, 107, 255, 0.22) 20%, rgba(60, 200, 255, 0.22) 80%, transparent);
+  box-shadow: 0 0 30px rgba(124, 107, 255, 0.35);
+  pointer-events: none;
+  animation: linePulse 2.4s ease-in-out infinite;
+  transition: left 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes linePulse { 50% { opacity: 0.6; } }
+
+/* note states */
+.staff svg .st-past * { fill: #5a5f86; stroke: #5a5f86; }
+.staff svg .st-current * {
+  fill: #ffffff;
+  stroke: #ffffff;
+  filter: drop-shadow(0 0 4px #9d8cff) drop-shadow(0 0 10px #7c6bff);
+}
+.staff svg .st-good * { fill: #3dff8a; stroke: #3dff8a; filter: drop-shadow(0 0 5px #3dff8a); }
+.staff svg .st-ok * { fill: #ffc94a; stroke: #ffc94a; }
+.staff svg .st-wrong * { fill: #ff4d6a; stroke: #ff4d6a; filter: drop-shadow(0 0 6px #ff4d6a); }
+
+.note-label {
+  position: absolute;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 18px;
+  color: #8f95c8;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.note-label.cur {
+  color: #fff;
+  text-shadow: 0 0 12px #7c6bff;
+  animation: labelPop 0.3s ease-out;
+}
+@keyframes labelPop { from { transform: translateX(-50%) scale(1.4); opacity: 0; } }

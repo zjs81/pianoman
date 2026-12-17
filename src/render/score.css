@@ -1,0 +1,49 @@
+.score { position: relative; display: flex; width: 100%; }
+.score svg * { fill: #d9ddff; stroke: #d9ddff; }
+.score svg path[fill='none'] { fill: none; }
+.score svg text { stroke: none; }
+.score-header {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  background: linear-gradient(90deg, rgba(12, 14, 34, 1) 85%, rgba(12, 14, 34, 0));
+}
+.score-view {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0, #000 30px, #000 calc(100% - 80px), transparent 100%);
+}
+.score-strip { position: absolute; top: 0; left: 0; height: 100%; will-change: transform; }
+.score-block { position: absolute; top: 0; }
+.score .play-line {
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  width: 46px;
+  margin-left: -23px;
+  border-radius: 23px;
+  background: linear-gradient(180deg, transparent, rgba(124, 107, 255, 0.2) 15%, rgba(60, 200, 255, 0.2) 85%, transparent);
+  box-shadow: 0 0 28px rgba(124, 107, 255, 0.3);
+  pointer-events: none;
+}
+.score .play-line::after {
+  /* the hit line: play each note as its head reaches this line */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  bottom: 4%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, transparent, #ffffff 12%, #ffffff 88%, transparent);
+  box-shadow: 0 0 8px #9fe3ff, 0 0 16px rgba(60, 200, 255, 0.7);
+  opacity: 0.9;
+}
+.score svg .st-current * { fill: #fff; stroke: #fff; filter: drop-shadow(0 0 4px #9d8cff) drop-shadow(0 0 9px #7c6bff); }
+.score svg .st-good * { fill: #3dff8a; stroke: #3dff8a; }
+.score svg .st-ok * { fill: #ffc94a; stroke: #ffc94a; }
+.score svg .st-wrong * { fill: #ff4d6a; stroke: #ff4d6a; filter: drop-shadow(0 0 6px #ff4d6a); }
+.score svg .vf-finger-R * { fill: #7fdcff; }
+.score svg .vf-finger-L * { fill: #ff8ccb; }

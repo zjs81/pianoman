@@ -1,0 +1,176 @@
+.kb {
+  position: relative;
+  width: 100%;
+  height: clamp(120px, 22vh, 210px);
+  padding: 22px 14px 14px;
+  background: linear-gradient(180deg, #0c0f1d 0%, #05060c 100%);
+  border-top: 1px solid rgba(140, 160, 255, 0.18);
+  box-shadow: 0 -20px 60px rgba(60, 80, 255, 0.12);
+  user-select: none;
+  touch-action: none;
+}
+
+/* thin glowing strip where light columns emerge */
+.kb-felt {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff5a3c, #ffb13c, #6dff9a, #3cc8ff, #8a5cff);
+  opacity: 0.55;
+  filter: blur(1px);
+}
+
+.kb-keys {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.key {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 60ms ease-out, background 90ms, box-shadow 90ms;
+}
+
+.key.white {
+  height: 100%;
+  z-index: 1;
+  border-radius: 0 0 7px 7px;
+  border: 1px solid #0b0d18;
+  background: linear-gradient(180deg, #d9dcec 0%, #f6f7fc 12%, #ffffff 85%, #dfe2ee 100%);
+  box-shadow: inset 0 -6px 0 #c8cbda;
+}
+
+.key.black {
+  height: 62%;
+  z-index: 2;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #1a1c27 0%, #2b2e3d 80%, #3a3e50 100%);
+  border: 1px solid #000;
+  box-shadow: inset 0 -5px 0 #0d0e15, 0 3px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* pressed */
+.key.white.on {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, hsl(var(--hue) 95% 70%) 0%, hsl(var(--hue) 90% 82%) 70%, hsl(var(--hue) 85% 90%) 100%);
+  box-shadow: inset 0 -2px 0 hsl(var(--hue) 70% 60%), 0 0 22px hsl(var(--hue) 100% 60% / 0.85);
+}
+.key.black.on {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, hsl(var(--hue) 90% 45%) 0%, hsl(var(--hue) 95% 62%) 100%);
+  box-shadow: inset 0 -2px 0 hsl(var(--hue) 70% 35%), 0 0 20px hsl(var(--hue) 100% 60% / 0.9);
+}
+
+/* game marks */
+.key.mark-hint { animation: hintPulse 1s ease-in-out infinite; }
+.key.white.mark-hint { background: linear-gradient(180deg, #8fd0ff, #d6eeff); }
+.key.black.mark-hint { background: linear-gradient(180deg, #1d5fae, #3d8fff); }
+.key.mark-good { box-shadow: 0 0 26px #3dff8a !important; }
+.key.white.mark-good { background: linear-gradient(180deg, #6dffa8, #d4ffe5) !important; }
+.key.mark-bad { box-shadow: 0 0 26px #ff3d5a !important; }
+.key.black.mark-good { background: linear-gradient(180deg, #1aa858, #3dff8a) !important; }
+.key.black.mark-bad { background: linear-gradient(180deg, #b01d36, #ff4d6a) !important; }
+.key.white.mark-bad { background: linear-gradient(180deg, #ff6d82, #ffd6dc) !important; }
+
+.key.mark-hintL, .key.mark-hintR { animation: hintPulse 1s ease-in-out infinite; }
+.key.mark-hintL { --hint-glow: #ff5ab4; }
+.key.mark-hintR { --hint-glow: #3cc8ff; }
+.key.white.mark-hintL { background: linear-gradient(180deg, #ff9fd2, #ffe0f1); }
+.key.black.mark-hintL { background: linear-gradient(180deg, #a3266a, #ff5ab4); }
+.key.white.mark-hintR { background: linear-gradient(180deg, #8fdcff, #d8f3ff); }
+.key.black.mark-hintR { background: linear-gradient(180deg, #1f8fc4, #3cc8ff); }
+
+@keyframes hintPulse {
+  0%, 100% { box-shadow: 0 0 6px var(--hint-glow, #3da5ff); }
+  50% { box-shadow: 0 0 24px var(--hint-glow, #3da5ff); }
+}
+
+.key .label {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(9px, 0.9vw, 13px);
+  font-weight: 500;
+  color: #8a8fa8;
+  pointer-events: none;
+}
+.key .label.c { color: #4a50ff; font-weight: 700; }
+.key .label sub { font-size: 0.7em; margin-left: 1px; }
+.key.on .label { color: #1a1c2a; }
+
+.key .middle-c {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: #ffb13c;
+  box-shadow: 0 0 8px #ffb13c;
+  pointer-events: none;
+}
+
+/* hand-position bands: where each hand should rest */
+.hand-zone {
+  position: absolute;
+  top: 2px;
+  height: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #0b0e22;
+  pointer-events: none;
+  z-index: 4;
+  transition: left 350ms cubic-bezier(0.2, 0.8, 0.2, 1), width 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hand-zone.L { background: linear-gradient(90deg, #ff5ab4, #ff8ccb); box-shadow: 0 0 14px rgba(255, 90, 180, 0.7); }
+.hand-zone.R { background: linear-gradient(90deg, #3cc8ff, #8fdcff); box-shadow: 0 0 14px rgba(60, 200, 255, 0.7); }
+.hand-zone span { white-space: nowrap; overflow: hidden; }
+
+/* suggested finger number on a key */
+.finger-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: #0b0e22;
+  border: 2px solid #0b0e22;
+  pointer-events: none;
+  z-index: 3;
+}
+.key.black .finger-badge { bottom: 8px; width: 18px; height: 18px; font-size: 11px; }
+.finger-badge.L { background: #ff5ab4; }
+.finger-badge.R { background: #3cc8ff; }
+
+/* resting finger numbers under a hand band */
+.rest-finger {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 800;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.rest-finger.L { color: #e0459e; }
+.rest-finger.R { color: #1f9fd8; }
